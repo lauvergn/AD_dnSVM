@@ -154,9 +154,9 @@ ifeq ($(FC),lfortran)
 
   # optimization management (default without optimization)
   ifeq ($(OPT),1)
-    FFLAGS = --fast --realloc-lhs
+    FFLAGS = --fast --realloc-lhs-arrays
   else
-    FFLAGS = --realloc-lhs
+    FFLAGS = --realloc-lhs-arrays
   endif
 
   # integer kind management

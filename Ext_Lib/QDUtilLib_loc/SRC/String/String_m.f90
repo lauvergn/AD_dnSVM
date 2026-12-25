@@ -532,6 +532,13 @@ SUBROUTINE Test_QDUtil_String()
     res_test = (string == '1coucou-1')
     CALL Logical_Test(test_var,test1=res_test,info="1 (Ik8) // 'coucou' // -1 (Ik4)")
 
+    string = 'coucou' // -ONE
+    res_test = (string == 'coucou-1.')
+    CALL Logical_Test(test_var,test1=res_test,info="real // 'coucou' // real")
+    string = -TWO // 'coucou' // ONE
+    res_test = (string == '-2.coucou1.')
+    CALL Logical_Test(test_var,test1=res_test,info="real // 'coucou' // real")
+
     string = CONE // 'coucou' // ONE
     res_test = (string == '(1.,0.)coucou1.')
     CALL Logical_Test(test_var,test1=res_test,info="cplx // 'coucou' // real")

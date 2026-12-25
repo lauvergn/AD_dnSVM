@@ -32,7 +32,7 @@ MODULE QDUtil_Matrix_m
 
   PRIVATE
 
-  real (kind=Rkind), parameter :: epsi_Matrix_default = ONETENTH**10
+  real (kind=Rkind), parameter :: epsi_Matrix_default = TEN**2 * epsilon(ONE)
 
   PUBLIC inv_OF_Mat_TO,inv_OF_Mat
   INTERFACE inv_OF_Mat
@@ -716,7 +716,6 @@ CONTAINS
     integer,          intent(inout) :: index(n)
     real(kind=Rkind), intent(inout) :: d
 
-    !real(kind=Rkind), parameter :: tiny = ONETENTH**20
     real (kind=Rkind), parameter :: tiny = epsilon(ONE)
 
     real(kind=Rkind) :: aamax,sum,dum
@@ -1207,7 +1206,6 @@ CONTAINS
       IMPLICIT NONE
 
        integer n
-       !real(kind=Rkind), parameter :: tiny = ONETENTH**20
        real (kind=Rkind), parameter :: tiny = epsilon(ONE)
 
        complex(kind=Rkind) a(n,n),vv(n)
@@ -2134,7 +2132,7 @@ SUBROUTINE Test_QDUtil_Matrix()
     R2Mat = reshape([ ONE, ONE,ZERO,ZERO,ZERO,              &
                      ZERO,ZERO, ONE,ZERO,ZERO],shape=[5,2])
 
-    R3Mat = Ortho_Complement(R1Mat,R2Mat)
+    R3Mat = Ortho_Complement(R1Mat,R2Mat,epsi=ZeroTresh)
     R2Mat = reshape([sqrt(HALF),-sqrt(HALF),ZERO,ZERO,ZERO],shape=[5,1])
     res_test = all(abs(R2Mat-R3Mat) < ZeroTresh)
     CALL Logical_Test(test_var,test1=res_test,info='Ortho_Complement')
@@ -2150,7 +2148,7 @@ SUBROUTINE Test_QDUtil_Matrix()
     C2Mat = reshape([ EYE, CONE,CZERO,CZERO,CZERO,              &
                      CZERO,CZERO, CONE,CZERO,CZERO],shape=[5,2])
 
-    C3Mat = Ortho_Complement(C1Mat,C2Mat)
+    C3Mat = Ortho_Complement(C1Mat,C2Mat,epsi=ZeroTresh)
     C2Mat = reshape([CONE*sqrt(HALF),EYE*sqrt(HALF),CZERO,CZERO,CZERO],shape=[5,1])
     res_test = all(abs(C2Mat-C3Mat) < ZeroTresh)
     CALL Logical_Test(test_var,test1=res_test,info='Ortho_Complement')

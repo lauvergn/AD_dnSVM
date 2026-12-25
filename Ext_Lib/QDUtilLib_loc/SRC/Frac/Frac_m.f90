@@ -267,7 +267,9 @@ CONTAINS
   !> This subroutine convert a string of characters into a fraction.
   !> Given a string [String], constructs a fraction [frac].
   SUBROUTINE QDUtil_string_TO_frac(frac,String)
-   USE QDUtil_NumParameters_m, ONLY : out_unit
+    USE QDUtil_NumParameters_m, ONLY : out_unit
+    USE QDUtil_String_m,        ONLY : TO_data
+
     character (len=*),  intent(in)    :: String
     CLASS(Frac_t),      intent(inout) :: frac
  
@@ -283,8 +285,10 @@ CONTAINS
         write(out_unit,*) ' String: ',String
         STOP ' ERROR in QDUtil_string_TO_frac'
       END IF
-      read(String(1:islash-1),*) frac%num
-      read(String(islash+1:len(String)),*) frac%den
+      frac%num = TO_data( String(1:islash-1),data_type=frac%num )
+      !read(String(1:islash-1),*) frac%num
+      frac%den = TO_data( String(islash+1:len(String)),data_type=frac%den )
+      !read(String(islash+1:len(String)),*) frac%den
     END IF
  
     CALL QDUtil_frac_simplification(frac%num,frac%den)
@@ -650,7 +654,6 @@ CONTAINS
  
     Frac%num = frac1%num
     Frac%den = frac1%den * Int2
- 
     CALL QDUtil_frac_simplification(Frac%num, Frac%den)
  
   END FUNCTION QDUtil_frac1_DIVIDEBY_Int2
@@ -662,12 +665,21 @@ CONTAINS
     IF (Int2 == 0) THEN
       frac = 1
     ELSE IF (Int2 > 0) THEN
-      frac = Frac_t(frac1%num**Int2,frac1%den**Int2)
+      IF (frac1%den == 0) THEN
+        frac = Frac_t(num=1,den=0)
+      ELSE
+        frac = Frac_t(frac1%num**Int2,frac1%den**Int2)
+        CALL QDUtil_frac_simplification(Frac%num, Frac%den)
+      END IF
     ELSE ! < 0
-      frac = Frac_t(frac1%den**(-Int2),frac1%num**(-Int2))
+      IF (frac1%num == 0) THEN
+        frac = Frac_t(num=1,den=0)
+      ELSE
+        frac = Frac_t(frac1%den**(-Int2),frac1%num**(-Int2))
+        CALL QDUtil_frac_simplification(Frac%num, Frac%den)
+      END IF
     END IF
   
-    CALL QDUtil_frac_simplification(Frac%num, Frac%den)
  
   END FUNCTION QDUtil_frac1_EXP_Int2
 
@@ -679,8 +691,8 @@ CONTAINS
 
     integer :: aa,bb,t
 
-    aa = a
-    bb = b
+    aa = abs(a)
+    bb = abs(b)
     DO
       IF (bb == 0) EXIT
       t = bb
@@ -699,7 +711,12 @@ CONTAINS
 
     integer :: aa,bb,t
 
-    IF (b == 1 .OR. b == 0) RETURN
+    IF (b == 1) RETURN
+    IF (b == 0) THEN
+      IF (a /= 0) a = 1 ! convention for division by 0 (1/0)
+      RETURN
+    END IF
+
     aa = a
     bb = b
     t = QDUtil_gcd(aa,bb)
@@ -1223,7 +1240,10 @@ SUBROUTINE Test_QDUtil_Frac
     res_test = all(tab_frac2 == tab_frac1/0)
     CALL Logical_Test(test_var,test1=res_test,info='tab_frac2 = tab_frac1/0')
     IF (.NOT. res_test .OR. debug) THEN
-      write(out_unit,*) 'tab_frac1/0          ',tab_frac2
+      write(out_unit,*) 'tab_frac1          ',tab_frac1
+      write(out_unit,*) 'tab_frac2          ',tab_frac2
+      write(out_unit,*) 'tab_frac1/0        ',(tab_frac1/0)
+      write(out_unit,*) 'test:',(tab_frac2 == tab_frac1/0)
     END IF
     write(out_unit,*)
     

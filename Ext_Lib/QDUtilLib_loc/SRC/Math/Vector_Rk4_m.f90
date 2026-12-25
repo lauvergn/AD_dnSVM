@@ -27,9 +27,12 @@
 !===============================================================================
 !===============================================================================
 MODULE QDUtil_Vector_Rk4_m
+  USE QDUtil_NumParameters_m
   IMPLICIT NONE
 
-  PUBLIC
+  PRIVATE
+
+  real (kind=Rk4), parameter :: epsi_Vector_default = 100 * epsilon(1._Rk4)
 
   INTERFACE Sort_Vec
     MODULE PROCEDURE QDUtil_Sort_Rk4Vec
@@ -43,7 +46,7 @@ MODULE QDUtil_Vector_Rk4_m
     MODULE PROCEDURE QDUtil_compare_Rk4
   END INTERFACE
 
-  PRIVATE :: QDUtil_Sort_Rk4Vec,QDUtil_inferior_tab_Rk4,QDUtil_compare_Rk4
+  PUBLIC :: Sort_Vec,inferior_tab,compare_tab
 
 CONTAINS
   !================================================================
@@ -127,14 +130,23 @@ CONTAINS
  !! @description: Compare two real (kind=Rk4) arrays L1 and L2 of equal size
  !! @param: L1 First logical array
  !! @param: L2 Second logical array
- FUNCTION QDUtil_compare_Rk4(L1, L2) RESULT (compare)
+ FUNCTION QDUtil_compare_Rk4(L1,L2,epsi) RESULT (compare)
   USE QDUtil_NumParameters_m
   IMPLICIT NONE
 
   logical :: compare
-  real(kind=Rk4), intent(in) :: L1(:), L2(:)
+  real(kind=Rk4),     intent(in)           :: L1(:), L2(:)
+  real(kind=Rk4),     intent(in), optional :: epsi
 
-  integer :: i
+  real(kind=Rk4)     :: epsi_loc
+  integer            :: i
+
+  IF (present(epsi)) THEN
+    epsi_loc = epsi
+  ELSE
+    epsi_loc = epsi_Vector_default
+  END IF
+
 
   if (size(L1) /= size(L2)) then
     compare = .false.
@@ -143,7 +155,7 @@ CONTAINS
 
   compare = .true.
   do i=1, size(L1)
-    compare = (abs(L1(i)-L2(i)) <= ONETENTH**13)
+    compare = (abs(L1(i)-L2(i)) <= epsi_loc)
     IF (.NOT. compare) RETURN
   end do
 

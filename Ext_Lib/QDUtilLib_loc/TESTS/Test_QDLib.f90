@@ -6,6 +6,7 @@ PROGRAM Test_QDLib
   IMPLICIT NONE
 
   CALL version_QDUtil(Print_Version=.TRUE.)
+  !CALL Test_QuadratureChebyshevU_costh_QDUtil() ; stop 'coucou'
 
   CALL Test_QDUtil_NumParameters()
   CALL Test_QDUtil_Frac()

@@ -408,12 +408,12 @@ CONTAINS
     nc = ip(1)
     if (n .gt. 4 * nc) then
         nc = n / 4
-        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw))
+        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw:nw+nc-1))
     end if
     if (isgn .ge. 0) then
         if (n .gt. 4) then
             call QDUtil_FFT_OOURA_cftfsub(n, a, ip, nw, w)
-            call QDUtil_FFT_OOURA_rftfsub(n, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftfsub(n, a, nc, w(nw:nw+nc-1))
         else if (n .eq. 4) then
             call QDUtil_FFT_OOURA_cftfsub(n, a, ip, nw, w)
         end if
@@ -424,7 +424,7 @@ CONTAINS
         a(1) = HALF * (a(0) - a(1))
         a(0) = a(0) - a(1)
         if (n .gt. 4) then
-            call QDUtil_FFT_OOURA_rftbsub(n, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftbsub(n, a, nc, w(nw:nw+nc-1))
             call QDUtil_FFT_OOURA_cftbsub(n, a, ip, nw, w)
         else if (n .eq. 4) then
             call QDUtil_FFT_OOURA_cftbsub(n, a, ip, nw, w)
@@ -451,7 +451,7 @@ CONTAINS
     nc = ip(1)
     if (n .gt. nc) then
         nc = n
-        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw))
+        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw:nw+nc-1))
     end if
     if (isgn .lt. 0) then
         xr = a(n - 1)
@@ -462,17 +462,17 @@ CONTAINS
         a(1) = a(0) - xr
         a(0) = a(0) + xr
         if (n .gt. 4) then
-            call QDUtil_FFT_OOURA_rftbsub(n, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftbsub(n, a, nc, w(nw:nw+nc-1))
             call QDUtil_FFT_OOURA_cftbsub(n, a, ip, nw, w)
         else if (n .eq. 4) then
             call QDUtil_FFT_OOURA_cftbsub(n, a, ip, nw, w)
         end if
     end if
-    call QDUtil_FFT_OOURA_dctsub(n, a, nc, w(nw))
+    call QDUtil_FFT_OOURA_dctsub(n, a, nc, w(nw:nw+nc-1))
     if (isgn .ge. 0) then
         if (n .gt. 4) then
             call QDUtil_FFT_OOURA_cftfsub(n, a, ip, nw, w)
-            call QDUtil_FFT_OOURA_rftfsub(n, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftfsub(n, a, nc, w(nw:nw+nc-1))
         else if (n .eq. 4) then
             call QDUtil_FFT_OOURA_cftfsub(n, a, ip, nw, w)
         end if
@@ -505,7 +505,7 @@ CONTAINS
     nc = ip(1)
     if (n .gt. nc) then
         nc = n
-        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw))
+        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw:nw+nc-1))
     end if
     if (isgn .lt. 0) then
         xr = a(n - 1)
@@ -516,17 +516,17 @@ CONTAINS
         a(1) = a(0) + xr
         a(0) = a(0) - xr
         if (n .gt. 4) then
-            call QDUtil_FFT_OOURA_rftbsub(n, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftbsub(n, a, nc, w(nw:nw+nc-1))
             call QDUtil_FFT_OOURA_cftbsub(n, a, ip, nw, w)
         else if (n .eq. 4) then
             call QDUtil_FFT_OOURA_cftbsub(n, a, ip, nw, w)
         end if
     end if
-    call QDUtil_FFT_OOURA_dstsub(n, a, nc, w(nw))
+    call QDUtil_FFT_OOURA_dstsub(n, a, nc, w(nw:nw+nc-1))
     if (isgn .ge. 0) then
         if (n .gt. 4) then
             call QDUtil_FFT_OOURA_cftfsub(n, a, ip, nw, w)
-            call QDUtil_FFT_OOURA_rftfsub(n, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftfsub(n, a, nc, w(nw:nw+nc-1))
         else if (n .eq. 4) then
             call QDUtil_FFT_OOURA_cftfsub(n, a, ip, nw, w)
         end if
@@ -558,7 +558,7 @@ CONTAINS
     nc = ip(1)
     if (n .gt. 2 * nc) then
         nc = n / 2
-        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw))
+        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw:nw+nc-1))
     end if
     m = n / 2
     yi = a(m)
@@ -581,10 +581,10 @@ CONTAINS
         end do
         t(mh) = a(mh) + a(n - mh)
         a(mh) = a(mh) - a(n - mh)
-        call QDUtil_FFT_OOURA_dctsub(m, a, nc, w(nw))
+        call QDUtil_FFT_OOURA_dctsub(m, a, nc, w(nw:nw+nc-1))
         if (m .gt. 4) then
             call QDUtil_FFT_OOURA_cftfsub(m, a, ip, nw, w)
-            call QDUtil_FFT_OOURA_rftfsub(m, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftfsub(m, a, nc, w(nw:nw+nc-1))
         else if (m .eq. 4) then
             call QDUtil_FFT_OOURA_cftfsub(m, a, ip, nw, w)
         end if
@@ -597,10 +597,10 @@ CONTAINS
         l = 2
         m = mh
         do while (m .ge. 2)
-            call QDUtil_FFT_OOURA_dctsub(m, t, nc, w(nw))
+            call QDUtil_FFT_OOURA_dctsub(m, t, nc, w(nw:nw+nc-1))
             if (m .gt. 4) then
                 call QDUtil_FFT_OOURA_cftfsub(m, t, ip, nw, w)
-                call QDUtil_FFT_OOURA_rftfsub(m, t, nc, w(nw))
+                call QDUtil_FFT_OOURA_rftfsub(m, t, nc, w(nw:nw+nc-1))
             else if (m .eq. 4) then
                 call QDUtil_FFT_OOURA_cftfsub(m, t, ip, nw, w)
             end if
@@ -651,7 +651,7 @@ CONTAINS
     nc = ip(1)
     if (n .gt. 2 * nc) then
         nc = n / 2
-        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw))
+        call QDUtil_FFT_OOURA_makect(nc, ip, w(nw:nw+nc-1))
     end if
     if (n .gt. 2) then
         m = n / 2
@@ -670,10 +670,10 @@ CONTAINS
         t(0) = a(mh) - a(n - mh)
         a(mh) = a(mh) + a(n - mh)
         a(0) = a(m)
-        call QDUtil_FFT_OOURA_dstsub(m, a, nc, w(nw))
+        call QDUtil_FFT_OOURA_dstsub(m, a, nc, w(nw:nw+nc-1))
         if (m .gt. 4) then
             call QDUtil_FFT_OOURA_cftfsub(m, a, ip, nw, w)
-            call QDUtil_FFT_OOURA_rftfsub(m, a, nc, w(nw))
+            call QDUtil_FFT_OOURA_rftfsub(m, a, nc, w(nw:nw+nc-1))
         else if (m .eq. 4) then
             call QDUtil_FFT_OOURA_cftfsub(m, a, ip, nw, w)
         end if
@@ -686,10 +686,10 @@ CONTAINS
         l = 2
         m = mh
         do while (m .ge. 2)
-            call QDUtil_FFT_OOURA_dstsub(m, t, nc, w(nw))
+            call QDUtil_FFT_OOURA_dstsub(m, t, nc, w(nw:nw+nc-1))
             if (m .gt. 4) then
                 call QDUtil_FFT_OOURA_cftfsub(m, t, ip, nw, w)
-                call QDUtil_FFT_OOURA_rftfsub(m, t, nc, w(nw))
+                call QDUtil_FFT_OOURA_rftfsub(m, t, nc, w(nw:nw+nc-1))
             else if (m .eq. 4) then
                 call QDUtil_FFT_OOURA_cftfsub(m, t, ip, nw, w)
             end if
@@ -3128,7 +3128,6 @@ CONTAINS
 
 
     real (kind=Rkind) :: err
-    !real (kind=Rkind) :: err_thres = ONETENTH**12
     real (kind=Rkind),   parameter   :: err_thres    = TEN**2*epsilon(ONE)
 
     logical           :: res_test
